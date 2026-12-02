@@ -4,7 +4,7 @@ Own your context, for every AI app. Now in your editor. This repository is a Cur
 the **UseMyContext** plugin: sign in once and Cursor reads your UseMyContext profile, lists and opens your
 files, and answers from your documents, all read-only against your files and audited. One tool,
 `suggest_update`, can write. Your answers to the first setup questions save straight to your profile;
-everything else waits for your approval in the web app. Nothing the AI does ever touches your files, and
+everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your files, and
 every access leaves a record in your audit trail. Map a folder to one of your projects and every session in that folder reads the right
 context. And it does not wait to be asked, at either end of a session: when a question touches you
 personally, Cursor is guided to check your profile and documents before saying it does not know about
@@ -53,7 +53,7 @@ shared context. Then ask Cursor "what do you know about me?". Docs:
 - Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
   project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
-  setup questions straight to your profile; everything else waits for your approval in the web app.
+  setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time: disconnect `usemycontext` under Cursor Settings, Tools and MCP
   Servers, or revoke from the Connect page in the UseMyContext web app. Revoking is enforced on the
