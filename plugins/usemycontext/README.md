@@ -1,6 +1,6 @@
 # UseMyContext for Cursor
 
-Own your context, for every AI app: your UseMyContext context, served to Cursor over MCP. Sign in once and Cursor can read your
+UseMyContext is the AI Context Manager you own, served to Cursor over MCP. Sign in once and Cursor can read your
 UseMyContext profile, list and open your files, and answer from your documents, all read-only against your
 files and audited. It is proactive by design: when a question touches you personally, Cursor is guided to
 check your profile and documents before saying it does not know about you - you should not have to name
@@ -94,5 +94,6 @@ locally.
 ## Links
 
 - Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
+- Building on Cloudflare? See [usemycontext.ai/docs/cloudflare](https://usemycontext.ai/docs/cloudflare/)
 - Web app: [usemycontext.ai](https://usemycontext.ai)
 - MCP endpoint: `https://mcp.usemycontext.ai/mcp`
