@@ -1,13 +1,13 @@
 # UseMyContext plugin marketplace for Cursor
 
 UseMyContext is the AI Context Manager you own. Now in your editor. This repository is a Cursor plugin marketplace that distributes
-the **UseMyContext** plugin: sign in once and Cursor reads your UseMyContext profile, lists and opens your
+the **UseMyContext** plugin: sign in once and Cursor reads your UseMyContext context, lists and opens your
 files, and answers from your documents, all read-only against your files and audited. One tool,
-`suggest_update`, can write. Your answers to the first setup questions save straight to your profile;
-everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your files, and
+`suggest_update`, can write. Your answers to the first setup questions save straight to your context;
+everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your files, and
 every access leaves a record in your audit trail. Map a folder to one of your projects and every session in that folder reads the right
 context. And it does not wait to be asked, at either end of a session: when a question touches you
-personally, Cursor is guided to check your profile and documents before saying it does not know about
+personally, Cursor is guided to check your context and documents before saying it does not know about
 you, and when a conversation is wrapping up having taught it something durable about you, it is guided
 to offer to save that before the context is lost. You should not have to name UseMyContext by hand.
 
@@ -20,13 +20,13 @@ chose, where they already are, on every plan ([Clouds](https://usemycontext.ai/d
 This plugin is not in Cursor's marketplace yet. Until it is, use the **Add to Cursor** button on the
 Connect page at [usemycontext.ai](https://usemycontext.ai), or add `https://mcp.usemycontext.ai/mcp` to
 `~/.cursor/mcp.json`. Then open Cursor Settings, go to Tools and MCP Servers, find `usemycontext`, and
-click Connect to complete the browser sign-in. Full plugin docs, including how folder-to-profile mapping works,
+click Connect to complete the browser sign-in. Full plugin docs, including how folder-to-context mapping works,
 are in [`plugins/usemycontext/README.md`](./plugins/usemycontext/README.md).
 
 ## Try it in 30 seconds
 
 **No signup needed.** At the browser sign-in, use `demo@usemycontext.ai` with code `424242`
-(fixed - no email access needed). A shared, read-only demo account with a full profile, files, and a
+(fixed - no email access needed). A shared, read-only demo account with a filled-in context, files, and a
 shared context. Then ask Cursor "what do you know about me?". Docs:
 [usemycontext.ai/docs](https://usemycontext.ai/docs)
 
@@ -54,11 +54,11 @@ shared context. Then ask Cursor "what do you know about me?". Docs:
 
 ## What it can and cannot do
 
-- Reads: your profile, the files you uploaded to UseMyContext, and what you chose to connect from your
+- Reads: your context, the files you uploaded to UseMyContext, and what you chose to connect from your
   clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
   mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
-  setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
+  setup questions straight to your context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time: disconnect `usemycontext` under Cursor Settings, Tools and MCP
   Servers, or revoke from the Connect page in the UseMyContext web app. Revoking is enforced on the
