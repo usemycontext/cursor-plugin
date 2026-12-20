@@ -12,7 +12,7 @@
     {
       "name": "usemycontext",
       "source": "./plugins/usemycontext",
-      "description": "Read your UseMyContext profile in Cursor over MCP, and map each folder to the right context."
+      "description": "Read your UseMyContext context in Cursor over MCP, and map each folder to the right context."
     }
   ]
 }
