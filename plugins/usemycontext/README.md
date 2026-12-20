@@ -1,13 +1,13 @@
 # UseMyContext for Cursor
 
 UseMyContext is the AI Context Manager you own, served to Cursor over MCP. Sign in once and Cursor can read your
-UseMyContext profile, list and open your files, and answer from your documents, all read-only against your
+UseMyContext context, list and open your files, and answer from your documents, all read-only against your
 files and audited. It is proactive by design: when a question touches you personally, Cursor is guided to
-check your profile and documents before saying it does not know about you - you should not have to name
+check your context and documents before saying it does not know about you - you should not have to name
 UseMyContext by hand.
 
 Map a folder to one of your projects, and every Cursor session in that folder reads the right context: a
-work repo reads your work profile, a side project reads your personal one.
+work repo reads your work context, a side project reads your personal one.
 
 ## Install
 
@@ -18,7 +18,7 @@ and complete the browser sign-in (OAuth, no token stored in any file). Do not ha
 one at [usemycontext.ai](https://usemycontext.ai) first.
 
 **Try it in 30 seconds - no signup.** Sign in as `demo@usemycontext.ai` with code `424242` (fixed - no
-email access needed). A shared, read-only demo account with a full profile, files, and a shared context.
+email access needed). A shared, read-only demo account with a filled-in context, files, and a shared context.
 Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
 
 ## What you get
@@ -27,7 +27,7 @@ Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
   full tool surface: `profile`, `list_profiles`, `info`, `account`, `list_files`, `search_files`, `get_file`,
   `search`, `fetch` (thin aliases of `search_files`/`get_file` for ChatGPT deep-research compatibility),
   `ask_docs`, `query_table`, `suggest_update`, `shared_context`.
-- A `/umc` skill to check, set, or change which UseMyContext profile a folder reads.
+- A `/umc` skill to check, set, or change which UseMyContext context a folder reads.
 - An always-on rule plus a sessionStart hook that read a folder's `.umc` marker so a new session is
   already pointed at the right project. The hook refuses to run any script that resolves inside
   `CURSOR_PROJECT_DIR`, so a repository you opened cannot substitute its own, and it refuses outright if
@@ -35,13 +35,13 @@ Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
   always-on rule still carries it, and the `/umc` skill reports the mapping on request.
 
 One tool, `suggest_update`, can write. Your answers to the first setup questions save straight to your
-profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your
+context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your
 files, and every access leaves a record in your audit trail. When a conversation is wrapping up having surfaced something new and durable
 about you, Cursor is guided to offer that save before the context is lost - so the loop closes at both
 ends: your context is read at the start of a session, and what the session taught is offered back at the
 end.
 
-## Folder to profile mapping
+## Folder to context mapping
 
 Each UseMyContext project has its own context and its own `@handle`. To bind a folder to a project, drop a
 `.umc` file in the repo root:
@@ -58,7 +58,7 @@ repository you did not write cannot use one to talk to your assistant.
 `projectId` (like `p2`) is what scopes the reads. `handle` is an optional readable label. Find both in the
 UseMyContext web app on the project's page. The `/umc` skill can create or update this file for you.
 
-With no `.umc`, the folder reads your account's active profile.
+With no `.umc`, the folder reads your account's active context.
 
 ### How it takes effect
 
@@ -83,10 +83,11 @@ locally.
 
 ## What it can and cannot do
 
-- Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
-  project.
+- Reads: your context, the files you uploaded to UseMyContext, and what you chose to connect from your
+  clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
+  mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
-  setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
+  setup questions straight to your context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time, from Cursor Settings or from the web app's Connect page.
 - It does not change your Cursor account, your Cursor plan, your billing, or which model runs.
